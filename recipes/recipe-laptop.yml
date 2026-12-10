@@ -53,6 +53,8 @@ modules:
         - fastfetch
         - plasma-nm
         - https://github.com/sigstore/cosign/releases/download/v3.0.2/cosign-3.0.2-1.x86_64.rpm
+        - https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-45.noarch.rpm
+        - https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-45.noarch.rpm
         - gamemode
         - btop
         - brave-origin
@@ -62,7 +64,6 @@ modules:
         - obs-studio
         - audacious
         - kate
-        - steam
 
   # Cachyos kernel
   # BEGIN DarkCache dated PRETTY_NAME
@@ -71,6 +72,13 @@ modules:
       - |
         BUILD_DATE="$(date -u +%Y%m%d)"
         sed -i 's|^PRETTY_NAME=.*|PRETTY_NAME="DarkCache Laptop ('"${BUILD_DATE}"')"|' /usr/lib/os-release
+
+  # Steam lives in RPM Fusion; the release RPMs above enable those repos.
+  # Intentionally no skip-unavailable: fail loudly if steam ever stops resolving.
+  - type: dnf
+    install:
+      packages:
+        - steam
 
   # END DarkCache dated PRETTY_NAME
   - type: custom-kernel
