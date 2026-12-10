@@ -74,9 +74,14 @@ modules:
         sed -i 's|^PRETTY_NAME=.*|PRETTY_NAME="DarkCache Laptop ('"${BUILD_DATE}"')"|' /usr/lib/os-release
 
   # Steam lives in RPM Fusion; the release RPMs above enable those repos.
+  # allow-erasing is REQUIRED: steam needs pipewire-libs(x86-32), whose i686 dep chain
+  # wants libfdk-aac.so.2, but the base image's preinstalled libfdk-aac-3.0.0.x86_64
+  # obsoletes every i686 provider of it (dnf5 multilib quirk). Erasing that blocker lets
+  # dnf pull a multilib-clean fdk-aac provider in the same transaction.
   # Intentionally no skip-unavailable: fail loudly if steam ever stops resolving.
   - type: dnf
     install:
+      allow-erasing: true
       packages:
         - steam
 
