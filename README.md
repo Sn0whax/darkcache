@@ -36,6 +36,7 @@ Designed for desktops, gaming systems, and workstations using AMD or Intel graph
 - CachyOS kernel and performance optimizations
 - KDE Plasma with custom themes and desktop enhancements
 - Native Steam installation
+- SCX schedulers included but not auto-enabled — opt in with `systemctl enable --now scx_loader.service`
 - Additional quality-of-life applications and utilities
 - Suitable for AMD and Intel graphics systems
 
@@ -49,13 +50,14 @@ Designed for desktops, gaming systems, and workstations using NVIDIA graphics.
 - KDE Plasma with custom themes and desktop enhancements
 - Steam installed as a Flatpak to avoid host-level NVIDIA multilib conflicts
 - NVIDIA Container Toolkit integration
+- SCX schedulers included but not auto-enabled — opt in with `systemctl enable --now scx_loader.service`
 - Additional quality-of-life applications and utilities
 
 ### darkcache-laptop
 
 Optimized for laptops and portable devices.
 
-- Uses `scx_bpfland` in Auto mode to align with the TuneD setting
+- Auto-enables `scx_bpfland` in Auto mode to align with the TuneD setting
 - Improved battery life and responsiveness
 - Better suspend and docked-device behavior
 - CachyOS kernel and performance optimizations
@@ -81,15 +83,19 @@ The following base packages are installed by the standard desktop recipe:
 - `obs-studio`
 - `audacious`
 - `kate`
-- `steam`
-- `Flatseal`
+- `steam` (installed as a Flatpak on the NVIDIA image)
 - `powertop`
+- `thermald`
 - `fastfetch`
+- `cachyos-settings`
+- `ananicy-cpp` with `cachyos-ananicy-rules`
+- `scx-scheds` and `scx-tools`
 
 ### Removed Packages
 
 The following base packages are removed by the standard desktop recipe:
 
+- `fcitx5`
 - `celluloid`
 - `firefox`
 - `firefox-langpacks`
@@ -106,6 +112,27 @@ The following base packages are removed by the standard desktop recipe:
 - `skanpage`
 - `krdc`
 - `krfb`
+- `zram-generator-defaults` (replaced by `cachyos-settings`)
+- `systemd-oomd-defaults` (replaced by `cachyos-settings`)
+
+### First-Boot Flatpaks
+
+Installed automatically on first boot by `flatpak-firstboot.service`:
+
+- Signal
+- Discord
+- ProtonUp-Qt
+- Flatseal
+- Steam (NVIDIA image only, to avoid host-level multilib conflicts)
+
+### Performance Services
+
+Enabled out of the box on all images:
+
+- `ananicy-cpp` — CachyOS auto-nice daemon for process priority management
+- `darkcache-adios.service` — switches non-rotational disks to the ADIOS I/O scheduler
+- `darkcache-thermal-init.service` — enables `thermald` on Intel hosts
+- A game-performance override that aligns Gamemode with TuneD
 
 ### Desktop Customizations
 
@@ -121,7 +148,7 @@ DarkCache comes preconfigured with:
 
 ## Philosophy
 
-DarkCache aims to deliver a complete KDE Plasma experience while preserving the reliability and simplicity of Fedora Atomic desktops, combined with the speed of the CachyOS kernel and SCX schedulers.
+DarkCache aims to deliver a complete KDE Plasma experience while preserving the reliability and simplicity of Fedora Atomic desktops, combined with the speed of the CachyOS kernel and SCX scheduling (auto-enabled on the laptop image, opt-in on the desktop images).
 
 Unlike other Atomic images, DarkCache applies minor debloating and then adds a carefully selected collection of applications, themes, and customizations so users can start working or gaming immediately without spending hours setting up their environment.
 
