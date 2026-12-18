@@ -48,7 +48,7 @@ Designed for desktops, gaming systems, and workstations using NVIDIA graphics.
 - NVIDIA kernel modules signed for Secure Boot
 - CachyOS kernel and performance optimizations
 - KDE Plasma with custom themes and desktop enhancements
-- Steam installed as a Flatpak to avoid host-level NVIDIA multilib conflicts
+- Native Steam installation
 - NVIDIA Container Toolkit integration
 - SCX schedulers included but not auto-enabled — opt in with `systemctl enable --now scx_loader.service`
 - Additional quality-of-life applications and utilities
@@ -83,7 +83,7 @@ The following base packages are installed by the standard desktop recipe:
 - `obs-studio`
 - `audacious`
 - `kate`
-- `steam` (installed as a Flatpak on the NVIDIA image)
+- `steam`
 - `powertop`
 - `thermald`
 - `fastfetch`
@@ -123,7 +123,6 @@ Installed automatically on first boot by `flatpak-firstboot.service`:
 - Discord
 - ProtonUp-Qt
 - Flatseal
-- Steam (NVIDIA image only, to avoid host-level multilib conflicts)
 
 ### Performance Services
 
@@ -174,7 +173,7 @@ For desktop systems using NVIDIA graphics:
 bootc switch ghcr.io/sn0whax/darkcache-desktop-nvidia:latest
 ```
 
-This variant includes NVIDIA drivers built for the CachyOS kernel. Steam is installed as a Flatpak to avoid NVIDIA multilib package conflicts.
+This variant includes NVIDIA drivers built for the CachyOS kernel and installs Steam natively.
 
 #### Laptop
 
