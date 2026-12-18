@@ -1,0 +1,14 @@
+#!/usr/bin/sh
+# DarkCache: enable the ADIOS I/O scheduler on non-rotational disks when the
+# running kernel provides it. The CachyOS kernels ship ADIOS; on kernels that
+# do not, this is a graceful no-op.
+set -u
+for queue in /sys/block/*/queue/scheduler; do
+    [ -f "${queue}" ] || continue
+    blockdev="${queue%/queue/scheduler}"
+    if [ "$(cat "${blockdev}/queue/rotational" 2>/dev/null)" = "0" ]; then
+        if grep -qw adios "${queue}" 2>/dev/null; then
+            echo adios > "${queue}" 2>/dev/null || true
+        fi
+    fi
+done

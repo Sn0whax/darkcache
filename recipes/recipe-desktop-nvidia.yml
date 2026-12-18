@@ -52,6 +52,7 @@ modules:
       skip-unavailable: true
       packages:
         - powertop
+        - thermald
         - fastfetch
         - plasma-nm
         - https://github.com/sigstore/cosign/releases/download/v3.0.2/cosign-3.0.2-1.x86_64.rpm
@@ -111,6 +112,8 @@ modules:
         - cachyos-settings
         - scx-scheds
         - scx-tools
+        - ananicy-cpp
+        - cachyos-ananicy-rules
 
   # Needed services
   # Configure game-performance to use TuneD
@@ -121,10 +124,14 @@ modules:
   - type: systemd
     system:
       enabled:
+        - scx_loader.service
         - NetworkManager.service
         - lactd.service
         - podman.socket                 # needed for flatpaks to access toolbox containers
         - flatpak-firstboot.service     # installs the default flatpaks
+        - ananicy-cpp.service            # CachyOS auto-nice daemon (process priorities)
+        - darkcache-adios.service        # ADIOS I/O scheduler on non-rotational disks
+        - darkcache-thermal-init.service # enable thermald on Intel hosts only
 
   # Set OS name
   - type: os-release

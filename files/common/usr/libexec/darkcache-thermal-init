@@ -1,0 +1,7 @@
+#!/usr/bin/sh
+# DarkCache: thermald is Intel-only hardware monitoring. Enable and start it
+# solely on Intel hosts; on AMD it would do nothing useful.
+set -u
+if grep -qi genuineintel /proc/cpuinfo && [ -e /usr/lib/systemd/system/thermald.service ]; then
+    systemctl enable --now thermald.service
+fi

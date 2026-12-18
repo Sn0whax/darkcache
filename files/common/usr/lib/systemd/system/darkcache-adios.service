@@ -1,0 +1,11 @@
+[Unit]
+Description=DarkCache: enable ADIOS I/O scheduler when available
+After=multi-user.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/sh /usr/libexec/darkcache-adios
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

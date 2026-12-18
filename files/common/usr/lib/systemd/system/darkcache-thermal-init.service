@@ -1,0 +1,11 @@
+[Unit]
+Description=DarkCache: enable thermald on Intel hosts
+After=multi-user.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/sh /usr/libexec/darkcache-thermal-init
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
